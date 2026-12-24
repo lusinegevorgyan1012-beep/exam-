@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квест Сити — город как карта сокровищ</title>
+<meta name="description" content="Выбирай городские квесты, создавай персональные приключения и собирай опыт.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="brandmark sprite" style="--sw:241;--sh:72;--sx:681;--sy:308" href="#home" aria-label="Квест Сити — главная"><img src="assets/brand-board.png" alt="Квест Сити. Make every day an adventure."></a>
+    <nav aria-label="Навигация"><a href="#quests">Квесты</a><a href="#generator">Создать квест</a><button class="nav-button" id="myQuests">Мои приключения</button></nav>
+    <button class="profile" id="profileButton" aria-label="Мои достижения"><span class="coin">✦</span><span><b id="xpTotal">0 XP</b><small id="levelLabel">Уровень 1</small></span></button>
+  </div>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="location-dot"></span> МОСКВА · ГОРОДСКИЕ ПРИКЛЮЧЕНИЯ</div>
+      <h1>Твой город —<br>карта <em>сокровищ.</em></h1>
+      <p>Открой знакомые улицы с новой стороны. Выполняй задания, разгадывай загадки и собирай свои истории.</p>
+      <div class="hero-actions"><a class="button primary" href="#quests">Найти приключение</a><a class="button outlined" href="#generator">✦ Создать свой квест</a></div>
+      <div class="hero-foot"><span>✦</span> Make every day an adventure.</div>
+    </div>
+    <div class="hero-visual">
+      <div class="treasure-paper">
+        <div class="map-art sprite" style="--sw:594;--sh:210;--sx:942;--sy:290"><img src="assets/brand-board.png" alt="Карта с красным пунктирным маршрутом, отметками и сундуком сокровищ"></div>
+        <div class="map-caption"><span class="mini-compass">✥</span><div><b>Сокровища ближе,<br>чем ты думаешь.</b></div><div class="stamp">КВЕСТ<br>СИТИ</div></div>
+      </div>
+      <div class="photo sprite" style="--sw:604;--sh:240;--sx:0;--sy:783"><img src="assets/brand-board.png" alt="Компас, монеты и старинная карта"></div>
+      <span class="hero-tag">Каждый маршрут — новая история</span>
+    </div>
+  </section>
+  <section class="section quests" id="quests">
+    <div class="section-head"><div><p class="kicker">ВЫБИРАЙ СВОЙ МАРШРУТ</p><h2>Какое приключение сегодня?</h2></div><p class="result-count" id="resultCount" aria-live="polite"></p></div>
+    <div class="categories" id="categories" role="group" aria-label="Фильтр по категориям"></div>
+    <div id="questGrid" class="quest-grid"></div>
+  </section>
+  <section class="section generator-section" id="generator">
+    <div class="generator">
+      <div class="generator-intro">
+        <span class="mini-label">✦ ПЕРСОНАЛЬНОЕ ПРИКЛЮЧЕНИЕ</span>
+        <h2>Твоя история.<br><em>Твои правила.</em></h2>
+        <p>Собери маршрут под настроение, компанию, время и бюджет. Мы подберём задания, а ты отправишься на поиски сокровищ.</p>
+        <div class="generator-art sprite" style="--sw:610;--sh:257;--sx:0;--sy:767"><img src="assets/brand-board.png" alt="Компас путешественника"></div>
+        <p class="demo-note">Демо AI Quest Generator — подбор по шаблонам. Реальные заведения, GPS и цены не подключены.</p>
+      </div>
+      <form id="generatorForm">
+        <h3>Создать квест</h3>
+        <label for="location">Город или район</label><input id="location" name="location" value="Москва, центр" maxlength="60" required placeholder="Например, Москва, Арбат">
+        <div class="form-pair"><div><label for="type">Тип приключения</label><select id="type" name="category"><option value="food">Food · вкус</option><option value="mystery">Mystery · тайны</option><option value="social">Social · друзья</option><option value="explore" selected>Explore · открытия</option><option value="experience">Experience · впечатления</option></select></div><div><label for="duration">Свободное время</label><select id="duration" name="duration"><option value="30">30 минут</option><option value="60" selected>1 час</option><option value="90">1,5 часа</option><option value="120">2 часа</option></select></div></div>
+        <div class="form-pair"><div><label for="budget">Бюджет на человека</label><select id="budget" name="budget"><option value="0">Бесплатно</option><option value="500" selected>До 500 ₽</option><option value="1000">До 1 000 ₽</option><option value="2000">До 2 000 ₽</option></select></div><div><label for="people">Компания</label><select id="people" name="people"><option value="1">Один / одна</option><option value="2">Вдвоём</option><option value="4" selected>3–4 человека</option><option value="6">5–6 человек</option></select></div></div>
+        <label for="interest">Что хочется сегодня?</label><select id="interest" name="interest"><option value="new">Новые открытия</option><option value="photo">Красивые фотографии</option><option value="history">Истории города</option><option value="fun">Весело провести время</option></select>
+        <button class="button primary form-submit" type="submit">✦ Сгенерировать приключение</button>
+        <p class="form-help">Бюджет — твой лимит, а не цена квеста.</p>
+      </form>
+    </div>
+    <div id="generated" hidden aria-live="polite"></div>
+  </section>
+  <section class="section steps-section"><h2>До сокровищ — три шага</h2><div class="steps"><div><span class="step-icon">✥</span><h3>Выбери квест</h3><p>Найди приключение по настроению или создай своё.</p></div><div><span class="step-icon">⌖</span><h3>Выполняй задания</h3><p>Исследуй город в своём темпе и отмечай прогресс.</p></div><div><span class="step-icon">★</span><h3>Собирай опыт</h3><p>Завершай маршруты, получай XP и достижения.</p></div></div></section>
+</main>
+<footer><span>Квест Сити © 2026</span><span>Make every day an adventure.</span><span>Учебный MVP</span></footer>
+<dialog id="questDialog" aria-labelledby="dialogTitle"><div class="dialog-shell"><button class="close" id="closeDialog" aria-label="Закрыть">×</button><div id="dialogContent"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
